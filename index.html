@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wei Tseng — 數位產品策略師 × 職涯諮詢師</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Helvetica Neue',sans-serif;background:#000;color:#f5f5f7;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:root{
+  --white:#f5f5f7;--gray1:#a1a1a6;--gray2:#6e6e73;--gray3:#3a3a3c;--gray4:#1d1d1f;--gray5:#111111;
+  --blue:#2997ff;--blue-dk:#0071e3;--max:980px;
+  --f-disp:clamp(2.8rem,7vw,5.5rem);--f-h2:clamp(1.7rem,3.8vw,2.8rem);--f-h3:1.2rem;
+  --f-body:1.0625rem;--f-sm:0.9375rem;--f-xs:0.8125rem;
+}
+.skip-link{position:absolute;top:-999px;left:1rem;background:var(--blue);color:#000;padding:8px 16px;font-size:var(--f-sm);border-radius:0 0 8px 8px;font-weight:500;z-index:9999}
+.skip-link:focus{top:0}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(0,0,0,0.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,0.09);height:52px;display:flex;align-items:center;justify-content:center}
+.nav-inner{max-width:var(--max);width:100%;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-name{font-size:var(--f-sm);color:var(--white);font-weight:400;letter-spacing:-0.01em}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:var(--f-xs);color:var(--gray1);transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{font-size:var(--f-xs);color:var(--blue);transition:color .2s}
+.nav-cta:hover{color:#60b8ff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 100px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(41,151,255,.13) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 80% 90%,rgba(48,209,88,.06) 0%,transparent 60%)}
+.hero-inner{position:relative;z-index:1;max-width:720px}
+.hero-eyebrow{font-size:var(--f-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:1.25rem;opacity:0;animation:fadeUp .6s ease forwards .1s}
+.hero-name{font-size:var(--f-disp);font-weight:300;letter-spacing:-.04em;line-height:1.02;color:var(--white);margin-bottom:.5rem;opacity:0;animation:fadeUp .7s ease forwards .2s}
+.hero-subtitle{font-size:clamp(1.05rem,2.4vw,1.45rem);font-weight:300;color:var(--gray1);letter-spacing:-.01em;line-height:1.45;margin-bottom:1.75rem;opacity:0;animation:fadeUp .7s ease forwards .35s}
+.hero-body{font-size:var(--f-body);color:var(--gray1);line-height:1.85;margin-bottom:2.25rem;max-width:560px;margin-left:auto;margin-right:auto;opacity:0;animation:fadeUp .7s ease forwards .5s}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:2.75rem;opacity:0;animation:fadeUp .7s ease forwards .65s}
+.tag{font-size:var(--f-xs);padding:5px 14px;border:1px solid rgba(255,255,255,.16);border-radius:100px;color:var(--gray1);background:rgba(255,255,255,.04)}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease forwards .8s}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;background:var(--blue-dk);color:#fff;font-size:var(--f-sm);font-weight:400;padding:12px 24px;border-radius:980px;transition:background .2s,transform .15s}
+.btn-primary:hover{background:#0077ed;transform:scale(1.02)}
+.btn-secondary{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:var(--f-sm);padding:12px 8px;border-radius:980px;transition:color .2s}
+.btn-secondary::after{content:' ↓';font-size:.9em}
+.btn-secondary:hover{color:#60b8ff}
+.hero-line{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);width:1px;height:56px;background:linear-gradient(to bottom,rgba(255,255,255,.25),transparent)}
+
+/* STATS */
+.stats-band{background:var(--gray5);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.stats-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:3rem 2rem;border-right:1px solid rgba(255,255,255,.08);text-align:center}
+.stat:last-child{border-right:none}
+.stat-num{font-size:clamp(2rem,5vw,3.5rem);font-weight:300;letter-spacing:-.03em;color:var(--white);display:block;line-height:1;margin-bottom:.75rem}
+.stat-num sup{font-size:.45em;vertical-align:super;font-weight:400}
+.stat-pills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:.5rem}
+.stat-pill{font-size:var(--f-xs);padding:3px 10px;background:rgba(41,151,255,.14);color:var(--blue);border-radius:100px;border:1px solid rgba(41,151,255,.22)}
+.stat-label{font-size:var(--f-xs);color:var(--gray2);line-height:1.5}
+
+/* SECTION BASE */
+section{padding:120px 2rem}
+.section-inner{max-width:var(--max);margin:0 auto}
+.section-eyebrow{font-size:var(--f-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:1rem}
+.section-title{font-size:var(--f-h2);font-weight:300;letter-spacing:-.025em;line-height:1.15;color:var(--white);margin-bottom:1.25rem}
+.section-sub{font-size:var(--f-body);color:var(--gray1);line-height:1.8;max-width:560px}
+
+/* WHO */
+.who-section{background:var(--gray5)}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;margin-top:3.5rem}
+.who-card{background:var(--gray5);padding:2rem 2rem 2.25rem;opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease,background .25s}
+.who-card:hover{background:#1c1c1e}
+.who-card.visible{opacity:1;transform:translateY(0)}
+.who-num{font-size:var(--f-xs);color:var(--blue);font-weight:500;letter-spacing:.06em;margin-bottom:.85rem;display:block}
+.who-head{font-size:var(--f-h3);font-weight:500;color:var(--white);margin-bottom:.7rem;line-height:1.35;letter-spacing:-.01em}
+.who-desc{font-size:var(--f-sm);color:var(--gray1);line-height:1.75}
+
+/* JOURNEY */
+.journey-section{background:#000}
+.journey-list{list-style:none;margin-top:3.5rem;position:relative}
+.journey-list::before{content:'';position:absolute;left:0;top:10px;bottom:24px;width:1px;background:linear-gradient(to bottom,var(--blue),rgba(41,151,255,.08))}
+.journey-item{display:grid;grid-template-columns:16px 1fr;gap:0 1.75rem;padding-bottom:2.5rem;opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease}
+.journey-item.visible{opacity:1;transform:translateX(0)}
+.journey-dot{width:15px;height:15px;border-radius:50%;background:#000;border:2px solid var(--blue);margin-top:3px;flex-shrink:0;box-shadow:0 0 0 4px rgba(41,151,255,.12)}
+.journey-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:5px}
+.journey-company{font-size:1rem;font-weight:500;color:var(--white);letter-spacing:-.01em}
+.journey-year{font-size:var(--f-xs);color:var(--gray2)}
+.journey-role{font-size:var(--f-sm);color:var(--gray1);line-height:1.6;margin-bottom:10px}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:var(--f-xs);padding:3px 10px;background:rgba(255,255,255,.07);color:var(--gray1);border-radius:100px;border:1px solid rgba(255,255,255,.1)}
+
+/* QUOTE */
+.quote-section{background:var(--gray5);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);padding:100px 2rem;text-align:center}
+.quote-mark{font-size:4rem;line-height:1;color:rgba(255,255,255,.1);font-family:Georgia,serif;margin-bottom:-.5rem}
+.quote-text{font-size:clamp(1.2rem,2.8vw,1.75rem);font-weight:300;color:var(--white);line-height:1.72;letter-spacing:-.01em;max-width:700px;margin:0 auto 1.5rem}
+.quote-author{font-size:var(--f-xs);color:var(--gray2);letter-spacing:.08em;text-transform:uppercase;font-style:normal}
+
+/* CONTACT */
+.contact-section{background:#000;text-align:center}
+.contact-section .section-title{margin-bottom:.75rem}
+.contact-section .section-sub{margin:0 auto 2.75rem;text-align:center}
+.btn-contact{display:inline-flex;align-items:center;gap:8px;background:var(--blue-dk);color:#fff;font-size:1.0625rem;font-weight:400;padding:16px 36px;border-radius:980px;transition:background .2s,transform .15s;margin-bottom:3rem}
+.btn-contact:hover{background:#0077ed;transform:scale(1.02)}
+.contact-links{display:flex;gap:3rem;justify-content:center;flex-wrap:wrap}
+.contact-item{text-align:center}
+.contact-item-label{font-size:var(--f-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--gray2);margin-bottom:6px}
+.contact-item-val{font-size:var(--f-sm);color:var(--blue);transition:color .2s;display:inline-block}
+.contact-item-val:hover{color:#60b8ff}
+
+/* FOOTER */
+footer{background:var(--gray5);border-top:1px solid rgba(255,255,255,.08);padding:2.5rem 2rem;text-align:center}
+footer p{font-size:var(--f-xs);color:var(--gray2)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:700px){
+  .stats-inner{grid-template-columns:1fr}
+  .stat{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .stat:last-child{border-bottom:none}
+  .nav-links{display:none}
+  .who-grid{grid-template-columns:1fr}
+  section{padding:80px 1.5rem}
+  .contact-links{gap:2rem;flex-direction:column;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">跳至主要內容</a>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="主選單">
+  <div class="nav-inner">
+    <span class="nav-name">Wei Tseng</span>
+    <ul class="nav-links">
+      <li><a href="#who">我能幫你</a></li>
+      <li><a href="#journey">職涯軌跡</a></li>
+      <li><a href="#contact">聯絡</a></li>
+    </ul>
+    <a href="https://forms.gle/3p3HJgPLeFDz8jB27" class="nav-cta" target="_blank" rel="noopener" aria-label="預約諮詢（開新分頁）">預約諮詢 →</a>
+  </div>
+</nav>
+
+<main id="main-content">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">職涯諮詢師 · Career Counselor</p>
+    <h1 class="hero-name" id="hero-heading">Wei Tseng</h1>
+    <p class="hero-subtitle">數位產品策略師 × 體驗設計領導者<br>在金融、電商、新創走過十年，現在陪你想清楚下一步</p>
+    <p class="hero-body">
+      這十年，我在設計、產品、策略之間來回橫跨，待過新創、電商 SaaS、企業顧問、到金融控股。有幾段很茫，有幾段很痛，但每一段最後都長出了什麼。<br><br>
+      現在我想做的，是把這些走過的彎路、踩過的坑，整理成對你真正有用的東西——不是告訴你答案，而是陪你把問題想清楚。
+    </p>
+    <div class="hero-tags" aria-label="專業背景標籤">
+      <span class="tag">UX Strategy</span>
+      <span class="tag">Product Management</span>
+      <span class="tag">Team Building</span>
+      <span class="tag">教育・直播・電商・金融</span>
+      <span class="tag">工作室・新創・上市櫃・金融集團</span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://forms.gle/3p3HJgPLeFDz8jB27"
+         class="btn-primary"
+         target="_blank"
+         rel="noopener"
+         aria-label="預約諮詢（開新分頁）">預約諮詢</a>
+      <a href="#who"
+         class="btn-secondary"
+         id="scroll-to-who">看我能幫你什麼</a>
+    </div>
+  </div>
+  <div class="hero-line" aria-hidden="true"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band" role="region" aria-label="經歷數字亮點">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-num">10<sup>+</sup></span>
+      <p class="stat-label">年跨產業<br>數位產品資歷</p>
+    </div>
+    <div class="stat">
+      <div class="stat-pills" aria-label="走過的產業">
+        <span class="stat-pill">教育</span>
+        <span class="stat-pill">直播</span>
+        <span class="stat-pill">電商</span>
+        <span class="stat-pill">金融</span>
+      </div>
+      <div class="stat-pills" aria-label="走過的公司規模">
+        <span class="stat-pill">工作室</span>
+        <span class="stat-pill">新創</span>
+        <span class="stat-pill">上市櫃</span>
+        <span class="stat-pill">金融集團</span>
+      </div>
+      <p class="stat-label" style="margin-top:10px">走過的產業與公司規模</p>
+    </div>
+    <div class="stat">
+      <span class="stat-num">+48.8%</span>
+      <p class="stat-label">帶領電商改版後<br>轉換率實際成長</p>
+    </div>
+  </div>
+</div>
+
+<!-- WHO -->
+<section class="who-section" id="who" aria-labelledby="who-heading" tabindex="-1">
+  <div class="section-inner">
+    <p class="section-eyebrow">你可能在這些時刻想找我聊</p>
+    <h2 class="section-title" id="who-heading">不管你卡在哪個關口，<br>我可能走過。</h2>
+    <div class="who-grid">
+      <article class="who-card">
+        <span class="who-num" aria-hidden="true">01</span>
+        <h3 class="who-head">卡關了，不知道下一步往哪走</h3>
+        <p class="who-desc">設計師想跨 PM、想進策略、想帶人——方向很多，卻每條路都像霧裡。我走過這些岔路口，可以陪你把選項想清楚。</p>
+      </article>
+      <article class="who-card">
+        <span class="who-num" aria-hidden="true">02</span>
+        <h3 class="who-head">想從設計師往 PM、商業策略走</h3>
+        <p class="who-desc">我在 VeryBuy 同時擔任 Sr. UED & PM，這條路親身走過。能幫你看清能力缺口在哪、怎麼在現職就開始累積籌碼，不是只能靠換工作才能跨。</p>
+      </article>
+      <article class="who-card">
+        <span class="who-num" aria-hidden="true">03</span>
+        <h3 class="who-head">在組織裡說不清楚自己的價值</h3>
+        <p class="who-desc">你做了很多，但好像沒人懂。如何讓設計的商業影響力被看見——這是我每天在做的事，也是我能幫你練的。</p>
+      </article>
+      <article class="who-card">
+        <span class="who-num" aria-hidden="true">04</span>
+        <h3 class="who-head">想換跑道、換產業，心裡很沒底</h3>
+        <p class="who-desc">從新創到金融控股、從設計到產品，每次跨都是拿不準的。可以幫你評估現在有什麼籌碼、差什麼、值不值得跨。</p>
+      </article>
+      <article class="who-card">
+        <span class="who-num" aria-hidden="true">05</span>
+        <h3 class="who-head">第一次帶人，不知道怎麼當 Leader</h3>
+        <p class="who-desc">從個人貢獻者到帶人，最容易卡在「我要多管還是放手」。我建過兩個設計團隊，知道這段轉型最難的地方，能幫你提前繞過去。</p>
+      </article>
+      <article class="who-card">
+        <span class="who-num" aria-hidden="true">06</span>
+        <h3 class="who-head">非設計背景，想進入數位產品領域</h3>
+        <p class="who-desc">你的不同背景不一定是弱點——有時候反而是進場的優勢。讓我幫你重新看看你的故事，找到屬於你的切入角度。</p>
+      </article>
+      <article class="who-card">
+        <span class="who-num" aria-hidden="true">07</span>
+        <h3 class="who-head">履歷跟作品集寫了又刪，還是沒自信</h3>
+        <p class="who-desc">最難的不是做了什麼，是怎麼說。我用產品思維幫你找到真正值得講的那條線，讓你的故事被看見。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey-section" id="journey" aria-labelledby="journey-heading">
+  <div class="section-inner">
+    <p class="section-eyebrow">職涯軌跡</p>
+    <h2 class="section-title" id="journey-heading">走過的每一段，<br>都有它的意義。</h2>
+    <ul class="journey-list">
+      <li class="journey-item">
+        <div class="journey-dot" aria-hidden="true"></div>
+        <div>
+          <div class="journey-top">
+            <span class="journey-company">凱基金控 KGI Financial Holdings</span>
+            <span class="journey-year">2022 — 現在</span>
+          </div>
+          <p class="journey-role">Group Digital Experience Strategist（AVP）— 橫跨銀行、證券、保險、投信四大子公司</p>
+          <div class="badge-row">
+            <span class="badge">設計系統</span>
+            <span class="badge">跨子公司設計領導</span>
+            <span class="badge">設計思維工作坊</span>
+            <span class="badge">2023 & 2025 最佳貢獻員工</span>
+          </div>
+        </div>
+      </li>
+      <li class="journey-item">
+        <div class="journey-dot" aria-hidden="true"></div>
+        <div>
+          <div class="journey-top">
+            <span class="journey-company">91APP</span>
+            <span class="journey-year">2021 — 2022</span>
+          </div>
+          <p class="journey-role">UX Manager — Commerce Cloud SaaS，電商模組化產品策略</p>
+          <div class="badge-row">
+            <span class="badge">SaaS 產品策略</span>
+            <span class="badge">NFT / 電子票券</span>
+            <span class="badge">多市場整合</span>
+          </div>
+        </div>
+      </li>
+      <li class="journey-item">
+        <div class="journey-dot" aria-hidden="true"></div>
+        <div>
+          <div class="journey-top">
+            <span class="journey-company">VeryBuy Fashion</span>
+            <span class="journey-year">2018 — 2021</span>
+          </div>
+          <p class="journey-role">Sr. UED & Product Manager — 跨境電商，同時擔任設計與產品角色</p>
+          <div class="badge-row">
+            <span class="badge">+48.8% 轉換率</span>
+            <span class="badge">A/B 測試</span>
+            <span class="badge">推薦演算法</span>
+            <span class="badge">5 人團隊建立</span>
+          </div>
+        </div>
+      </li>
+      <li class="journey-item">
+        <div class="journey-dot" aria-hidden="true"></div>
+        <div>
+          <div class="journey-top">
+            <span class="journey-company">IBM Taiwan</span>
+            <span class="journey-year">2018 — 2019</span>
+          </div>
+          <p class="journey-role">UI/UX Designer — 企業金融系統，與玉山銀行合作 CRM 設計</p>
+          <div class="badge-row">
+            <span class="badge">B2B 企業系統</span>
+            <span class="badge">設計系統</span>
+            <span class="badge">跨團隊協作</span>
+          </div>
+        </div>
+      </li>
+      <li class="journey-item">
+        <div class="journey-dot" aria-hidden="true"></div>
+        <div>
+          <div class="journey-top">
+            <span class="journey-company">Infocast / Synoptos Taiwan</span>
+            <span class="journey-year">2016 — 2018</span>
+          </div>
+          <p class="journey-role">UIUX Creative Lead — 資料分析平台，建立 ArcticFox UI 設計系統</p>
+          <div class="badge-row">
+            <span class="badge">設計系統從零建立</span>
+            <span class="badge">UX 指標建立</span>
+            <span class="badge">設計 × 工程協作</span>
+          </div>
+        </div>
+      </li>
+      <li class="journey-item">
+        <div class="journey-dot" aria-hidden="true"></div>
+        <div>
+          <div class="journey-top">
+            <span class="journey-company">浪 LIVE ・ Zuvio 學悅科技</span>
+            <span class="journey-year">2014 — 2016</span>
+          </div>
+          <p class="journey-role">直播 App MVP 從零到上線；教育科技平台跨平台 UX，服務 88 萬+ 學生用戶</p>
+          <div class="badge-row">
+            <span class="badge">0 → 1 產品設計</span>
+            <span class="badge">直播</span>
+            <span class="badge">教育科技</span>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section" aria-label="個人理念">
+  <div style="max-width:720px;margin:0 auto">
+    <p class="quote-mark" aria-hidden="true">"</p>
+    <blockquote>
+      <p class="quote-text">我不是走直線的人。繞過彎、也受過傷——但每一步後來都有它的意義。我做諮詢，不是給你一條正確的路，而是陪你坐下來，把你真正想要什麼、現在有什麼、還差什麼，一起想清楚。然後，帶著那份清明，繼續往前走。</p>
+      <footer style="margin-top:1.5rem">
+        <cite class="quote-author">— Wei Tseng</cite>
+      </footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="section-inner">
+    <p class="section-eyebrow">準備好了嗎</p>
+    <h2 class="section-title" id="contact-heading">你的下一步，<br>從這裡開始。</h2>
+    <p class="section-sub">不管是職涯卡關、想換跑道、還是只是有個問題想問——都歡迎找我。一起坐下來把事情想清楚。</p>
+    <a href="https://forms.gle/3p3HJgPLeFDz8jB27"
+       class="btn-contact"
+       target="_blank"
+       rel="noopener"
+       aria-label="立刻預約諮詢（開新分頁）">立刻預約諮詢 →</a>
+    <div class="contact-links">
+      <div class="contact-item">
+        <p class="contact-item-label">Email</p>
+        <a class="contact-item-val" href="mailto:iamweitseng@gmail.com">iamweitseng@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <p class="contact-item-label">LinkedIn</p>
+        <a class="contact-item-val" href="https://linkedin.com/in/wtwei/" target="_blank" rel="noopener" aria-label="LinkedIn 個人頁面（開新分頁）">linkedin.com/in/wtwei/</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2025 Wei Tseng · 數位產品策略師 × 職涯諮詢師</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const siblings = [...(el.parentElement?.children ?? [])];
+    const idx = siblings.indexOf(el);
+    setTimeout(() => el.classList.add('visible'), idx * 70);
+    observer.unobserve(el);
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.who-card, .journey-item').forEach(el => observer.observe(el));
+
+// Anchor scroll for secondary CTA
+document.getElementById('scroll-to-who')?.addEventListener('click', e => {
+  e.preventDefault();
+  const target = document.getElementById('who');
+  if (!target) return;
+  const navH = document.querySelector('nav')?.offsetHeight ?? 52;
+  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navH, behavior: 'smooth' });
+  setTimeout(() => target.focus({ preventScroll: true }), 600);
+});
+</script>
+</body>
+</html>
