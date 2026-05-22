@@ -78,6 +78,16 @@ section{padding:120px 2rem}
 .who-head{font-size:var(--f-h3);font-weight:500;color:var(--white);margin-bottom:.7rem;line-height:1.35;letter-spacing:-.01em}
 .who-desc{font-size:var(--f-sm);color:var(--gray1);line-height:1.75}
 
+/* TOPICS */
+.topics-section{background:#000;border-top:1px solid rgba(255,255,255,.06)}
+.topics-grid{margin-top:3.5rem;display:grid;gap:1px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden}
+.topic-item{background:#000;display:flex;align-items:flex-start;gap:1.25rem;padding:1.5rem 2rem;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease,background .2s}
+.topic-item:hover{background:#0a0a0a}
+.topic-item.visible{opacity:1;transform:translateY(0)}
+.topic-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:6px;box-shadow:0 0 6px rgba(41,151,255,.5)}
+.topic-text{font-size:var(--f-body);color:var(--white);line-height:1.55;font-weight:400}
+.topic-sub{display:block;font-size:var(--f-sm);color:var(--gray2);margin-top:6px;line-height:1.7}
+
 /* JOURNEY */
 .journey-section{background:#000}
 .journey-list{list-style:none;margin-top:3.5rem;position:relative}
@@ -126,6 +136,87 @@ footer p{font-size:var(--f-xs);color:var(--gray2)}
   .contact-links{gap:2rem;flex-direction:column;align-items:center}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@media(prefers-color-scheme:light){
+  html{background:#f5f5f7}
+  body{color:#1d1d1f}
+  #stars-canvas{display:none}
+
+  /* NAV */
+  nav{background:rgba(245,245,247,.92);border-bottom-color:rgba(0,0,0,.1)}
+  .nav-name{color:#1d1d1f}
+  .nav-links a{color:#494949}
+  .nav-links a:hover{color:#1d1d1f}
+  .nav-cta{color:#0071e3}
+  .nav-cta:hover{color:#004faf}
+
+  /* HERO */
+  .hero-bg{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,113,227,.07) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 80% 90%,rgba(48,209,88,.04) 0%,transparent 60%)}
+  .hero-eyebrow{color:#0071e3}
+  .hero-name{color:#1d1d1f}
+  .hero-subtitle,.hero-body{color:#3a3a3c}
+  .tag{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.04);color:#494949}
+  .btn-secondary{color:#0071e3}
+  .btn-secondary:hover{color:#004faf}
+  .hero-line{background:linear-gradient(to bottom,rgba(0,0,0,.15),transparent)}
+
+  /* STATS */
+  .stats-band{background:#fff;border-top-color:rgba(0,0,0,.08);border-bottom-color:rgba(0,0,0,.08)}
+  .stat{border-right-color:rgba(0,0,0,.08)}
+  .stat-num{color:#1d1d1f}
+  .stat-label{color:#6e6e73}
+  .stat-pill{background:rgba(0,113,227,.08);color:#0071e3;border-color:rgba(0,113,227,.2)}
+
+  /* SECTION BASE */
+  .section-eyebrow{color:#0071e3}
+  .section-title{color:#1d1d1f}
+  .section-sub{color:#3a3a3c}
+
+  /* WHO */
+  .who-section{background:#f5f5f7}
+  .who-grid{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.07)}
+  .who-card{background:#f5f5f7}
+  .who-card:hover{background:#e8e8ed}
+  .who-num{color:#0071e3}
+  .who-head{color:#1d1d1f}
+  .who-desc{color:#3a3a3c}
+
+  /* TOPICS */
+  .topics-section{background:#fff;border-top-color:rgba(0,0,0,.07)}
+  .topics-grid{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.07)}
+  .topic-item{background:#fff}
+  .topic-item:hover{background:#f5f5f7}
+  .topic-dot{background:#0071e3;box-shadow:0 0 6px rgba(0,113,227,.3)}
+  .topic-text{color:#1d1d1f}
+  .topic-sub{color:#6e6e73}
+
+  /* JOURNEY */
+  .journey-section{background:#fafafa}
+  .journey-list::before{background:linear-gradient(to bottom,#0071e3,rgba(0,113,227,.08))}
+  .journey-dot{background:#fafafa;border-color:#0071e3;box-shadow:0 0 0 4px rgba(0,113,227,.1)}
+  .journey-company{color:#1d1d1f}
+  .journey-year{color:#6e6e73}
+  .journey-role{color:#3a3a3c}
+  .badge{background:rgba(0,0,0,.05);color:#3a3a3c;border-color:rgba(0,0,0,.1)}
+
+  /* QUOTE */
+  .quote-section{background:#f0f0f2;border-top-color:rgba(0,0,0,.08);border-bottom-color:rgba(0,0,0,.08)}
+  .quote-mark{color:rgba(0,0,0,.1)}
+  .quote-text{color:#1d1d1f}
+
+  /* CONTACT */
+  .contact-section{background:#fafafa}
+  .contact-item-label{color:#6e6e73}
+  .contact-item-val{color:#0071e3}
+  .contact-item-val:hover{color:#004faf}
+
+  /* FOOTER */
+  footer{background:#f0f0f2;border-top-color:rgba(0,0,0,.08)}
+  footer p{color:#6e6e73}
+}
+@media(prefers-color-scheme:light)and(max-width:700px){
+  .stat{border-bottom-color:rgba(0,0,0,.08)}
+}
 </style>
 </head>
 <body>
@@ -251,6 +342,46 @@ footer p{font-size:var(--f-xs);color:var(--gray2)}
         <h3 class="who-head">履歷跟作品集寫了又刪，還是沒自信</h3>
         <p class="who-desc">最難的不是做了什麼，是怎麼說。我用產品思維幫你找到真正值得講的那條線，讓你的故事被看見。</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics-section" aria-labelledby="topics-heading">
+  <div class="section-inner">
+    <p class="section-eyebrow">可以為您提供的服務內容</p>
+    <h2 class="section-title" id="topics-heading">常見的諮詢<br>主題與範圍</h2>
+    <div class="topics-grid">
+      <div class="topic-item">
+        <span class="topic-dot" aria-hidden="true"></span>
+        <span class="topic-text">定期諮詢職場適應或發展問題</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-dot" aria-hidden="true"></span>
+        <span class="topic-text">釐清適合自己發揮的舞台或環境</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-dot" aria-hidden="true"></span>
+        <span class="topic-text">尋找我的職涯方向</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-dot" aria-hidden="true"></span>
+        <span class="topic-text">規劃我的職涯發展藍圖</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-dot" aria-hidden="true"></span>
+        <span class="topic-text">探討工作的熱情與意義</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-dot" aria-hidden="true"></span>
+        <span class="topic-text">提升求職策略與技巧（履歷／作品集優化、模擬面試）</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-dot" aria-hidden="true"></span>
+        <span class="topic-text">我想過怎麼樣的人生？
+          <span class="topic-sub">工作生活失衡了嗎？／我想開啟斜槓人生或創業，該怎麼做好？／我想知道我的生涯還有哪些可能性？</span>
+        </span>
+      </div>
     </div>
   </div>
 </section>
@@ -402,40 +533,93 @@ footer p{font-size:var(--f-xs);color:var(--gray2)}
 (function(){
   const canvas = document.getElementById('stars-canvas');
   const ctx = canvas.getContext('2d');
-  let stars = [];
+  let stars = [], shooters = [], frame = 0;
+
   function resize(){
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
+
+  function mkStar(){
+    const t = Math.random();
+    const bright = t > .97, mid = t > .85;
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: bright ? Math.random() * 1.2 + 1.1 : mid ? Math.random() * .6 + .45 : Math.random() * .35 + .1,
+      base: bright ? Math.random() * .45 + .35 : mid ? Math.random() * .22 + .12 : Math.random() * .1 + .03,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * .009 + .001,
+      glow: bright,
+      cool: Math.random() > .42
+    };
+  }
+
   function initStars(){
     stars = [];
-    const count = Math.floor((canvas.width * canvas.height) / 7000);
-    for(let i = 0; i < count; i++){
-      stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 0.9 + 0.2,
-        opacity: Math.random() * 0.28 + 0.04,
-        phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.004 + 0.001
-      });
-    }
+    const n = Math.floor(canvas.width * canvas.height / 3800);
+    for(let i = 0; i < n; i++) stars.push(mkStar());
   }
+
+  function spawnShooter(){
+    const ang = Math.PI / 180 * (Math.random() * 22 + 10);
+    shooters.push({
+      x: Math.random() * canvas.width * .7,
+      y: Math.random() * canvas.height * .45,
+      vx: Math.cos(ang) * (Math.random() * 9 + 7),
+      vy: Math.sin(ang) * (Math.random() * 9 + 7),
+      len: Math.random() * 110 + 55,
+      life: 0, max: Math.random() * 38 + 22
+    });
+  }
+
   function draw(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    stars.forEach(s => {
+    frame++;
+
+    for(const s of stars){
       s.phase += s.speed;
-      const op = s.opacity * (0.65 + 0.35 * Math.sin(s.phase));
+      const tw = .58 + .42 * Math.sin(s.phase);
+      const op = s.base * tw;
+      const [r,g,b] = s.cool ? [195,215,255] : [255,240,205];
+
+      if(s.glow){
+        const gr = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5.5);
+        gr.addColorStop(0, `rgba(${r},${g},${b},${op * .5})`);
+        gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = gr;
+        ctx.fill();
+      }
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(220,232,255,${op})`;
+      ctx.fillStyle = `rgba(${r},${g},${b},${op})`;
       ctx.fill();
-    });
+    }
+
+    // Shooting stars
+    if(frame % 200 === 0 && Math.random() > .3) spawnShooter();
+    shooters = shooters.filter(s => s.life < s.max);
+    for(const s of shooters){
+      const p = s.life / s.max;
+      const fade = Math.min(p * 5, 1) * Math.max(0, 1 - (p - .6) / .4);
+      const op = fade * .9;
+      const spd = Math.hypot(s.vx, s.vy);
+      const tx = s.x - (s.vx / spd) * s.len;
+      const ty = s.y - (s.vy / spd) * s.len;
+      const gr = ctx.createLinearGradient(s.x, s.y, tx, ty);
+      gr.addColorStop(0, `rgba(255,255,255,${op})`);
+      gr.addColorStop(1, `rgba(255,255,255,0)`);
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty);
+      ctx.strokeStyle = gr; ctx.lineWidth = 1.2; ctx.stroke();
+      s.x += s.vx; s.y += s.vy; s.life++;
+    }
+
     requestAnimationFrame(draw);
   }
-  resize();
-  initStars();
-  requestAnimationFrame(draw);
+
+  resize(); initStars(); requestAnimationFrame(draw);
   window.addEventListener('resize', () => { resize(); initStars(); });
 })();
 
@@ -451,7 +635,7 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.who-card, .journey-item').forEach(el => observer.observe(el));
+document.querySelectorAll('.who-card, .journey-item, .topic-item').forEach(el => observer.observe(el));
 
 // Anchor scroll for secondary CTA
 document.getElementById('scroll-to-who')?.addEventListener('click', e => {
